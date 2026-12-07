@@ -10,7 +10,7 @@ export const seller = s => sellers.find(a=>a.initials===s.seller) || sellers[0];
 export const personFor = (s,key=s.role) => key==='seller'?seller(s):people[key];
 export const itemStates = {
   display: ['En vitrine', 'green'], viewing: ['En présentation', 'gold'],
-  checkout: ['À encaisser', 'blue'], return: ['À remettre', 'gold'],
+  checkout: ['À encaisser', 'blue'], return: ['À remettre en vitrine', 'rose'],
   sold: ['Vendue', 'gray'], loan: ['En prêt', 'blue'], reserve: ['En réserve', 'gray'],
 };
 const product = (id, name, type, price, weight, image, counter, status = 'display') =>

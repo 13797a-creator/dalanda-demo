@@ -1,20 +1,20 @@
 .dalanda-logo{display:block;width:84px;height:56px;object-fit:contain;border-radius:9px;background:#fff}
 .studio .studio-brand .brand .dalanda-logo{display:block;width:68px;height:46px}
 .mast-top .top-right,.studio-header>.actions{gap:6px;overflow:visible}
-.shop-select{display:inline-flex;align-items:center;gap:5px;padding:0 6px;border:1px solid #b98b76;border-radius:11px;background:#fff9ee;color:#563143;min-height:46px}
+.shop-select{display:inline-flex;align-items:center;gap:5px;padding:0 6px;border:1px solid #b98b76;border-radius:11px;background:#fff9ee;color:var(--brand-blue);min-height:46px}
 .shop-select select{margin:0;padding-inline:3px;min-width:0;border:0;background:transparent;color:inherit;font-weight:750}
-.account-menu{position:relative;z-index:25;color:#44263b}
+.account-menu{position:relative;z-index:25;color:var(--brand-blue)}
 .account-menu summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:4px 8px;border:1px solid #b98b76;border-radius:12px;background:#fff7ec;font-weight:750;cursor:pointer;list-style:none}
 .account-menu summary::-webkit-details-marker{display:none}
 .account-menu summary .portrait{width:30px}
 .account-menu .account-options{position:absolute;top:calc(100% + 5px);right:0;width:min(230px,90vw);display:grid;gap:5px;padding:8px;border:1px solid #e1d1c9;border-radius:15px;background:#fff;box-shadow:0 14px 40px #3114243a}
 .account-options .btn{min-height:48px;justify-content:flex-start}
-.portrait.male-initials{display:inline-grid;place-items:center;background:#e9ddfa;color:#36224e;font:800 .86rem/1 var(--body);letter-spacing:.02em}
+.portrait.male-initials{display:inline-grid;place-items:center;background:var(--brand-pale);color:var(--brand-blue);font:800 .86rem/1 var(--body);letter-spacing:.02em}
 .portrait.face-AS.male-initials{background:#ffedcb;color:#68411f}
 .portrait.face-AN.male-initials{background:#d6eee9;color:#214e48}
 .staff-welcome{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--brand-navy);color:#fff6ea;padding:20px;border-radius:22px;margin-bottom:12px}
 .staff-welcome h1,.staff-welcome h2{color:inherit;margin:2px 0;font:400 clamp(2.2rem,4vw,3.6rem)/1 var(--heading)}
-.staff-welcome .btn{margin-left:auto;background:#ffdf9c;color:#462339;min-height:48px}
+.staff-welcome .btn{margin-left:auto;background:#ffdf9c;color:var(--brand-blue);min-height:48px}
 .staff-welcome .portrait,.staff-identity .portrait{width:60px;font-size:1.15rem}
 .staff-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-bottom:15px}
 .staff-links,.staff-line{display:flex;flex-wrap:wrap;gap:8px}
@@ -87,7 +87,7 @@
 /* Use dark strokes on gold actions, and retain navigation symbols on narrow screens. */
 .staff-welcome .btn.signature>svg,.studio-intro .btn.signature>svg{color:var(--brand-navy);border-color:#7e602e}
 .studio-header .btn.studio-link>svg,.mast-top .mast-demo>svg,.studio-intro .signature .tap-point>svg{display:block;flex:none}
-.shop-select>svg{display:block;color:#563143;flex:none}
+.shop-select>svg{display:block;color:var(--brand-blue);flex:none}
 .account-menu summary>svg{color:var(--brand-navy);flex:none}
 .next-role:not(:has(.tap-point))>svg{display:block;color:#ffdbac}
 @media(max-width:700px){
@@ -105,4 +105,9 @@
  body:has(#app [data-pay-print]):not(:has(dialog[open])) :is(.masthead,.sidebar,.studio-header,.page-footer,[data-pay-print] .btn,[data-pay-print] .personal-nav,[data-pay-print] .staff-line){display:none!important}
  [data-pay-print] .personal-hero{background:white;color:#0a1630;padding:0}
  [data-pay-print] .personal-hero p{color:#0a1630}
+}
+
+@media(min-width:701px) and (max-width:950px){
+ .with-journey .studio-header .location-stamp:has(img){display:grid;grid-template-columns:42px minmax(0,1fr);gap:5px 8px}
+ .with-journey .studio-header .location-stamp:has(img)>span{grid-column:1/-1;justify-self:start}
 }
