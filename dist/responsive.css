@@ -112,7 +112,14 @@ dialog>.modal-head{position:sticky;top:0;z-index:5;background:var(--paper);borde
  .modal-form .countdown{padding:4px 0;min-height:0}
  .payment-options label>span{min-height:49px;flex-direction:row;gap:5px}
  .payment-options .scene{width:29px;height:29px}
- .modal-form .modal-actions .btn{min-height:45px}
+ .modal-form .form-body>.modal-actions{
+   position:static;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px;padding:4px 0
+ }
+ .modal-form .modal-actions .btn{
+   min-width:0;min-height:44px;padding:5px 7px;white-space:normal;line-height:1.16;text-align:center
+ }
+ .modal-form .modal-actions .tap-point{width:25px;height:25px}
+ .modal-form .modal-actions .tap-point svg{width:20px;height:20px}
 }
 
 @media(min-width:701px) and (max-width:900px){
