@@ -414,9 +414,10 @@ const byDeadline=list=>list.sort((a,b)=>a.due-b.due);
 function taskCard(p,key) {
   const step=currentStep(), till=page==='cashier'||s.role==='cashier', locked=s.role==='manager';
   let title,caption,main='',other='',art;
+  const guidedReturn=key==='viewing'&&step?.action==='scan'&&step.data?.id===p.id;
   const action=(label,cmd,ico)=>{
     const visual={scan:key==='return'||key==='viewing'?'back':'out',notifyForm:'sent',verifyForm:'scan',payForm:'pay',handoff:'sent'}[cmd];
-    return btn(label,cmd,{id:p.id,ico,visual,style:'bench-primary'});
+    return btn(label,cmd,{id:p.id,ico,visual,style:'bench-primary'+(visual==='back'?' return-action':'')});
   };
   if (key==='chosen'||key==='display') {
     title=key==='chosen'?'Le client veut essayer':returnedId===p.id?'Remis en vitrine':'Prêt à essayer';
@@ -431,9 +432,9 @@ function taskCard(p,key) {
   } else if(key==='viewing') {
     title='Le client le prend ?';caption='';
     main=action('Oui · Envoyer en caisse','notifyForm','wallet');
-    if(step?.action==='scan'&&step.data?.id===p.id){
+    if(guidedReturn){
+      title='Remettre en vitrine';caption=p.counter;
       main=action('Scanner le retour','scan','return');
-      other=discountButton(p);
     } else {
       other=btn('Non · Scanner le retour','scan',{id:p.id,visual:'back',style:'return-action'})+discountButton(p);
     }
@@ -454,8 +455,8 @@ function taskCard(p,key) {
   if(till&&s.priceRequests.some(r=>r.item===p.id&&r.status==='En attente')) caption='Remise en attente · prix actuel affiché.';
   const help=key==='chosen'||key==='display'?(returnedId===p.id?'done':s.shift?'out':'shift'):(locked?'checkout':key);
   const label=p.status==='checkout'?'À payer':'Prix du bijou';
-  return `<article data-item="${esc(p.id)}" class="bench tone-${key}" aria-label="${esc(p.name)}">
-    ${['viewing','checkout','return'].includes(p.status)||(p.route?.returnedAt&&!s.selected.includes(p.id))?saleRoute(p):
+  return `<article data-item="${esc(p.id)}" class="bench tone-${guidedReturn?'return':key}" aria-label="${esc(p.name)}">
+    ${['viewing','checkout','return'].includes(p.status)||(p.route?.returnedAt&&!s.selected.includes(p.id))?saleRoute(p,false,false,guidedReturn):
       (s.shift&&returnedId!==p.id&&(!step||step.action==='scan'&&!s.demo.review))?saleRoute({...p,route:{},verified:false},false,true):''}
     <div class="bench-piece">${thumb(p)}<div><small>${esc(p.counter)} · ${esc(p.id)}</small><h3>${esc(p.name)}</h3>
       ${p.status==='checkout'||till?`<small class="sent-by">${memberByName(p.actor)?portrait(memberByName(p.actor)):icon("users",17)} ${esc(p.actor)} · ${time(p.route?.sentAt||p.started)}</small>`:''}
@@ -525,16 +526,16 @@ function catalog(embedded = false) {
     }).join('')||empty('Rouvrez la vitrine depuis le comptoir pour charger des bijoux de démo.','','gem')}</div>
     </${main}></div>`;
 }
-function saleRoute(p, paid = false, before=false) {
+function saleRoute(p, paid = false, before=false, plannedReturn=false) {
   const route=p.route || {};
   const origin=route.origin || p.counter || find(s,p.item)?.counter;
-  const isReturn=!paid && (p.status==='return' || (p.status==='display' && !!route.returnedAt));
+  const isReturn=!paid && (plannedReturn || p.status==='return' || (p.status==='display' && !!route.returnedAt));
   const sent=paid || Boolean(route.sentAt) || p.status==='checkout' || p.status==='return';
   const scanned=paid || !!p.verified || (isReturn && !!route.scannedAt);
   const current=before?'out':paid?null:isReturn?(route.returnedAt?null:'back'):!sent?'sent':!scanned?'scan':'pay';
   const steps=[
     { key:'out', label:before?'Scanner la sortie':'Sorti de la vitrine', icon:'window', location:origin, done:!before, at:before?null:route.outAt || (!sent?p.started:null) },
-    { key:'sent', skipped:isReturn&&!sent, label:sent?'Envoyé en caisse':'Envoyer en caisse', icon:'transfer', location:origin?origin+' → Caisse':'Vers la caisse', done:sent, conditional:!sent, at:route.sentAt || (sent&&!paid?p.started:null) },
+    { key:'sent', skipped:isReturn&&!sent, label:sent?'Envoyé en caisse':isReturn?'Non envoyé':'Envoyer en caisse', icon:'transfer', location:isReturn&&!sent?'':origin?origin+' → Caisse':'Vers la caisse', done:sent, conditional:!sent, at:route.sentAt || (sent&&!paid?p.started:null) },
     { key:'scan', label:scanned?'Scanné en caisse':isReturn?'Non scanné':'Scanner en caisse', icon:'scan', location:'Caisse', done:scanned, at:route.scannedAt, skipped:isReturn&&!scanned },
     ...(isReturn?[
       ...(route.cancelledAt?[{ key:'cancel', label:'Vente annulée', icon:'close', location:'Caisse', done:true, at:route.cancelledAt }]:[]),
@@ -989,10 +990,10 @@ function currentStep(){
 const viewRole = () => s.catalog?'client':s.role;
 const rolePicture = key => key==='client'?'<span class="catalog-symbol">'+scene('photo')+'</span>':portrait(personFor(s,key));
 // The active screen and the bijou's location are independent.
-function saleJourney(p){
+function saleJourney(p,plannedReturn=false){
   const picked=p&&s.selected.includes(p.id), shared=picked&&s.selectionShared;
   const status=p?.status, route=p?.route, returned=status==='display'&&!picked&&(route?.returnedAt||returnedId===p.id);
-  const back=status==='return'||returned;
+  const back=status==='return'||returned||plannedReturn;
   const phase=back?3:status==='sold'?6:status==='checkout'?(p.verified?5:4):status==='viewing'?3:shared?2:picked?1:0;
   const place=back?(returned?'Remis · '+p.counter:'Retour vers '+p.counter):status==='sold'?'Vendu · Payé':status==='checkout'?'En caisse · '+(p.verified?'Scanné':'À scanner'):status==='viewing'?'En essai · '+p.actor:p?.counter||'Choisissez un bijou';
   const steps=[
@@ -1001,18 +1002,18 @@ function saleJourney(p){
   ];
   const icons=steps.map(([art,title],i)=>{
     let mark=i<phase?'done':i===phase?'now':'later';
-    if(i<2&&phase>=3&&!route?.fromChoice&&s.demo?.id!=='sale')mark='skip';
+    if(i<2&&phase>=3&&!route?.fromChoice&&s.demo?.id!=='sale')mark='skipped';
     if(back){
       if(i===3&&returned)mark='done';
-      if(i===4)mark=route?.scannedAt?'done':'skip';
-      if(i===5)mark=route?.cancelledAt?'void':'skip';
+      if(i===4)mark=route?.scannedAt?'done':'skipped';
+      if(i===5)mark=route?.cancelledAt?'void':'skipped';
     }
     if(i>=6)mark='report';
     const sign=i>=6?icon(art,23):scene(art);
-    return `<span class="way ${mark}" ${mark==='now'?'aria-current="step"':''}><span class="way-icon">${sign}${mark==='done'?icon('check',14):''}</span>
-      <span class="way-title">${title}</span><span class="sr-only">${({done:'fait',now:'à faire',skip:'sans passage',later:'ensuite'})[mark]||''}</span></span>`;
+    return `<span class="way way-${art} ${mark}" ${mark==='now'?'aria-current="step"':''}><span class="way-icon">${sign}${mark==='done'?icon('check',14):''}</span>
+      <span class="way-title">${title}</span><span class="sr-only">${({done:'fait',now:'à faire',skipped:'sans passage',later:'ensuite'})[mark]||''}</span></span>`;
   });
-  return {p,place,back,current:returned?null:['client','client','seller','seller','cashier','cashier','manager'][phase],
+  return {p,place,back,returnFromCash:back&&Boolean(route?.sentAt||status==='return'),current:returned?null:['client','client','seller','seller','cashier','cashier','manager'][phase],
     groups:{client:icons[0]+icons[1],seller:icons[2]+icons[3],cashier:icons[4]+icons[5],manager:icons[6],admin:icons[7]}};
 }
 function currentJourney(surface){
@@ -1021,6 +1022,7 @@ function currentJourney(surface){
       const id=s.demo.index<2?s.selected[0]:s.demo.item||'SG-001';
       return saleJourney(find(s,id));
     }
+    if(s.demo.id==='alert')return saleJourney(find(s,'SG-002'),s.demo.index===3&&!s.demo.review);
     return ['till','trace'].includes(s.demo.id)?saleJourney(find(s,'SG-001')):null;
   }
   // Use the actual open work card, including when several pieces are waiting.
@@ -1037,7 +1039,7 @@ function roleRail(flow){
   const next=guided&&s.demo.review&&!s.demo.finished?currentScenario().steps[s.demo.index+1]:null;
   const suggested=guided?next?.role:flow?.p&&flow.current!==selected&&flow.current!=='client'?flow.current:null;
   const short={client:'Catalogue',seller:'Vente',cashier:'Caisse',manager:'Gérant',admin:'Admin.'};
-  return `<nav class="role-rail ${flow?'journey':''} ${flow?.back?'on-return':''}" data-piece="${esc(flow?.p?.id||'')}" aria-label="${flow?'Parcours du bijou':'Espaces de démonstration'}">${Object.entries(perspectives).map(([key,p])=>{
+  return `<nav class="role-rail ${flow?'journey':''} ${flow?.back?(flow.returnFromCash?'on-return':'return-direct'):''}" data-piece="${esc(flow?.p?.id||'')}" aria-label="${flow?'Parcours du bijou':'Espaces de démonstration'}">${Object.entries(perspectives).map(([key,p])=>{
     const on=selected===key, person=key==='client'?null:personFor(s,key);
     const forward=suggested===key;
     const cmd=!guided?'exploreRole':forward?'continueRole':on&&!s.demo.review&&flow?'actHere':'visitRole';
@@ -1054,7 +1056,7 @@ function roleRail(flow){
 function locationStamp(flow){
   if(!flow)return '';
   const {p,place}=flow;
-  return `<div class="location-stamp" role="status">${p?`<img src="./assets/${esc(p.image)}.webp" alt=""><b>${esc(p.name)}<small>${esc(p.id)}</small></b>`:''}
+  return `<div class="location-stamp${flow.back?' location-return':''}" role="status">${p?`<img src="./assets/${esc(p.image)}.webp" alt=""><b>${esc(p.name)}<small>${esc(p.id)}</small></b>`:''}
     <span>${icon('pin',20)}${esc(place)}</span></div>`;
 }
 function visitBar(){

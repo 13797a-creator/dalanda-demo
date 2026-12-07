@@ -1,7 +1,7 @@
 /* Shared visual vocabulary across the counter, customer tablet and checkout. */
 button,summary,select,label:has(input){touch-action:manipulation}
 .scene{flex:none}
-.tap-point{display:inline-grid;place-items:center;background:#ffe092;border:1px solid #674422;box-shadow:0 2px 0 #37263644;color:#342236;border-radius:50%;width:36px;height:36px;flex:none;pointer-events:none}
+.tap-point{display:inline-grid;place-items:center;background:#ffe092;border:1px solid #674422;box-shadow:0 2px 0 #37263644;color:var(--brand-navy);border-radius:50%;width:36px;height:36px;flex:none;pointer-events:none}
 button .tap-point svg,.btn.signature .tap-point svg{border:none;padding:0;width:27px;height:27px}
 .jewel-visual .tap-point{position:absolute;right:10px;bottom:10px;width:46px;height:46px}
 .jewel-visual:has(.tap-point) .jewel-toggle{visibility:hidden}
@@ -13,7 +13,7 @@ button .tap-point svg,.btn.signature .tap-point svg{border:none;padding:0;width:
 .next-role .tap-point{margin-left:auto}
 .guide-map>summary,.step-actions>.btn{min-height:48px}
 .catalog-embedded,.demo-screen:has(.catalog){overflow:visible}
-.choice-rail{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:5px;z-index:3;margin:0 0 14px;padding:5px;border:1px solid #e1d9d3;border-radius:17px;background:white;color:#49283a;box-shadow:0 6px 16px #3923340e;font-size:1.02rem;font-weight:760}
+.choice-rail{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:5px;z-index:3;margin:0 0 14px;padding:5px;border:1px solid #e1d9d3;border-radius:17px;background:white;color:var(--brand-blue);box-shadow:0 6px 16px #3923340e;font-size:1.02rem;font-weight:760}
 .choice-rail>span:not(.path-arrow),.send-choice{display:flex;flex:auto;justify-content:center;align-items:center;min-height:58px;gap:10px;padding:5px 10px;border-radius:12px}
 .choice-count,.sent-choice .next-choice{color:#176357;background:#e1f5ed}
 .choice-rail:not(.has-choice) .choice-count{background:#fbecd1;color:#714519}
@@ -31,7 +31,7 @@ button .tap-point svg,.btn.signature .tap-point svg{border:none;padding:0;width:
 .bench .bench-primary:has(.tap-point){justify-content:space-between;padding:9px 12px}
 .bench .bench-other .btn{min-height:50px;font-size:.91rem}
 .bench .bench-other .btn>.scene,.btn.discount-action>.scene{width:30px;height:30px}
-.bench .bench-other .return-action{background:white;border-color:#9975af}
+.bench .bench-other .return-action{background:var(--return-surface);border-color:var(--return-border);color:var(--return-deep)}
 .bench .bench-other .discount-action{background:#fff8ec}
 .bench>.sale-route{border-top:none;border-bottom:1px solid #e9e2db;background:#fffdf9;padding:11px 14px}
 .sale-route{gap:22px}
@@ -141,7 +141,7 @@ button .tap-point svg,.btn.signature .tap-point svg{border:none;padding:0;width:
 }
 @media(min-width:700px) and (max-width:960px){
  .screen-line .explore-modules{display:none}
- .screen-line .mobile-modules{display:block;width:auto;min-width:190px;min-height:48px;margin:4px 8px;color:#49283e;font-weight:740;border-radius:10px}
+ .screen-line .mobile-modules{display:block;width:auto;min-width:190px;min-height:48px;margin:4px 8px;color:var(--brand-blue);font-weight:740;border-radius:10px}
  .large-type .studio .persona-switch{gap:3px}
  .large-type .btn.view-btn{padding-inline:8px;font-size:.83rem}
  .studio-roles .persona-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -194,22 +194,22 @@ button .tap-point svg,.btn.signature .tap-point svg{border:none;padding:0;width:
 .bench-piece .listen-btn{margin-top:9px}
 .bench-piece .price-tag{margin-top:8px}
 .stage-key>.scene{width:36px;height:36px;background:white;border-radius:10px;padding:1px}
-.bench .bench-action:has(.return-action){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.bench-action:has(.return-action) .bench-title,.bench-action:has(.return-action) .countdown,.bench-action .discount-status{grid-column:1/-1}
-.bench-action:has(.return-action) .bench-other{display:contents}
-.bench-action:has(.return-action) .bench-primary{grid-column:1}
-.bench .bench-action:has(.return-action) :is(.bench-primary,.return-action){display:flex;align-items:center;justify-content:center;gap:8px;min-height:68px;height:100%;padding:8px;font-size:1rem;font-weight:780;text-align:left;line-height:1.26}
-.bench .bench-action:has(.return-action) .discount-action{grid-column:1/-1;background:none;border-color:transparent;min-height:48px;padding:4px}
-.bench .bench-action:has(.return-action) .return-action{color:#66375d;background:#fbf0fa}
-.bench .bench-action:has(.return-action) .return-action>.scene{width:40px;height:40px}
+.bench .bench-action:has(.bench-other .return-action){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.bench-action:has(.bench-other .return-action) .bench-title,.bench-action:has(.bench-other .return-action) .countdown,.bench-action .discount-status{grid-column:1/-1}
+.bench-action:has(.bench-other .return-action) .bench-other{display:contents}
+.bench-action:has(.bench-other .return-action) .bench-primary{grid-column:1}
+.bench .bench-action:has(.bench-other .return-action) :is(.bench-primary,.return-action){display:flex;align-items:center;justify-content:center;gap:8px;min-height:68px;height:100%;padding:8px;font-size:1rem;font-weight:780;text-align:left;line-height:1.26}
+.bench .bench-action:has(.bench-other .return-action) .discount-action{grid-column:1/-1;background:none;border-color:transparent;min-height:48px;padding:4px}
+.bench .bench-action:has(.bench-other .return-action) .return-action{color:var(--return-deep);background:var(--return-surface)}
+.bench .bench-action:has(.bench-other .return-action) .return-action>.scene{width:40px;height:40px}
 @container(max-width:490px){
- .bench .bench-action:has(.return-action){grid-template-columns:1fr}
- .bench .bench-action:has(.return-action) :is(.bench-primary,.return-action){min-height:54px}
+ .bench .bench-action:has(.bench-other .return-action){grid-template-columns:1fr}
+ .bench .bench-action:has(.bench-other .return-action) :is(.bench-primary,.return-action){min-height:54px}
 }
 @media(min-width:700px) and (max-width:1400px){
  .bench-piece{padding:12px}
  .bench-piece .listen-btn{margin-top:5px}
- .bench-action:has(.return-action){padding-block:12px}
+ .bench-action:has(.bench-other .return-action){padding-block:12px}
  .sale-route .route-step.waiting .route-step-icon{border:1px solid #dbd3cb}
  .catalog .jewel-info{display:grid;grid-template-columns:1fr auto;align-items:center}
  .jewel-info :is(strong,b){grid-column:1/-1}
@@ -217,8 +217,8 @@ button .tap-point svg,.btn.signature .tap-point svg{border:none;padding:0;width:
  .jewel-visual img[src*="necklace"],.photo img[src*="necklace"]{object-position:center 72%}
 }
 @media(min-width:700px) and (max-width:1200px) and (orientation:portrait){
- .bench .bench-action:has(.return-action){grid-template-columns:1fr 1fr}
- .bench .bench-action:has(.return-action) :is(.bench-title,.countdown){grid-column:auto}
+ .bench .bench-action:has(.bench-other .return-action){grid-template-columns:1fr 1fr}
+ .bench .bench-action:has(.bench-other .return-action) :is(.bench-title,.countdown){grid-column:auto}
  .bench .bench-piece{grid-column:1/-1;grid-template-columns:minmax(130px,28%) minmax(0,1fr)}
  .bench .bench-action{grid-column:1/-1}
  .bench .bench-piece>div+div{position:relative;padding-right:120px}
@@ -350,7 +350,7 @@ button .tap-point svg,.btn.signature .tap-point svg{border:none;padding:0;width:
 
 @media(min-width:560px) and (max-width:699px){
   .studio .bench-action{gap:6px}
- .studio .bench .bench-action:has(.return-action){gap:5px;padding-block:7px}
+ .studio .bench .bench-action:has(.bench-other .return-action){gap:5px;padding-block:7px}
  .is-guided .walkthrough .step-card:has([data-cmd=jumpTarget]){
    display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px
  }
@@ -359,3 +359,9 @@ button .tap-point svg,.btn.signature .tap-point svg{border:none;padding:0;width:
  .is-guided .bench .bench-action:has(.countdown){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);align-items:center}
  .is-guided .bench .bench-action .bench-primary,.is-guided .bench-action .bench-other{grid-column:1/-1}
 }
+
+.btn.bench-primary.return-action{background:var(--return-deep);color:white}
+.btn.bench-primary.return-action:hover{background:#6f1e42}
+.btn.return-action.guide-target{outline-color:var(--return-deep)}
+.btn.return-action .scene{background:#fff7fa;border-radius:9px;padding:2px;width:38px;height:38px;flex:none}
+.bench .bench-other .return-action:hover{background:var(--return-hover)}

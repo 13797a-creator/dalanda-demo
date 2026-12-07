@@ -12,7 +12,7 @@ const scenes={
   sent:`<rect x="27" y="8" width="26" height="21" rx="4" fill="#5ba7ee"/><path fill="white" d="M31 12h18v13H31z"/><path d="M37 29h6v7h-6zM24 37l5-4h21l4 4v10H24Z" fill="#485b96"/><path stroke="white" d="M35 41h8"/><path fill="#ffc550" d="M3 22h13v-8l14 13-14 13v-8H3z"/>`,
   scan:`<path d="M6 21v-9q0-4 4-4h10m16 0h10q4 0 4 4v9m0 13v9q0 4-4 4H36m-16 0H10q-4 0-4-4v-9" stroke="#61368d" stroke-width="4"/>${jewel}<path d="M3 29h50" stroke="#a62860" stroke-width="3"/>`,
   pay:`<path fill="#82dbc4" d="M4 14 44 7l5 27-40 7z"/><rect x="3" y="16" width="45" height="27" rx="4" fill="#46b993"/><circle cx="25" cy="29.5" r="8" fill="#c4ffed"/><path d="M10 29h2m25 0h2"/><circle cx="44" cy="40" r="10" fill="#ffcb58"/><path stroke="#915315" d="M44 35v9"/>`,
-  back:counter+`<path fill="#ffc660" d="M39 6v14h-7l11 12 11-12h-7V6Z"/>`,
+  back:counter+`<path fill="#f190b3" d="M39 6v14h-7l11 12 11-12h-7V6Z"/>`,
   cancel:`<circle cx="28" cy="28" r="21" fill="#cb4460"/><path d="m19 19 18 18m0-18L19 37" stroke="white" stroke-width="5"/>`,
   photo:`<rect x="5" y="5" width="46" height="46" rx="10" fill="#fff5e3"/>${jewel}`,
   card:`<rect x="4" y="11" width="48" height="34" rx="6" fill="#7671dc"/><path d="M4 19h48v5H4z" fill="#27365e"/><rect x="11" y="30" width="10" height="8" rx="2" fill="#ffe094"/><path d="M36 36h9" stroke="white"/>`,
