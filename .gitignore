@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.token
+*token*.md
+*secret*.md
+node_modules/
+*.log

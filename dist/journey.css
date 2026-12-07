@@ -1,0 +1,150 @@
+/* The scene changes, the route stays in the same place. */
+.with-journey .studio-header:has(.role-rail){grid-template-columns:auto minmax(0,1fr) auto;gap:7px 12px;padding-bottom:12px}
+.with-journey .studio-header:has(.role-rail)>.actions{grid-column:3}
+.location-stamp{grid-area:1/2;display:flex;align-items:center;gap:9px;justify-self:center;line-height:1.1}
+.location-stamp img{width:42px;height:42px;object-fit:cover;border-radius:10px}
+.location-stamp small{color:#f4d7c1;font-size:.77rem;margin-top:3px}
+.location-stamp span{display:flex;align-items:center;gap:4px;background:#ffdf94;color:#482537;border-radius:12px;padding:8px 11px;font-size:.95rem;font-weight:830}
+.studio .studio-header .journey{grid-area:2/1/3/-1;width:min(1260px,100%);grid-template-columns:repeat(3,minmax(0,1.56fr)) minmax(0,1fr) minmax(0,1.18fr);gap:8px}
+.role-rail .who{display:flex;align-items:center;gap:8px;justify-content:center;position:relative;min-height:34px}
+.role-rail .who .tap-point{width:30px;height:30px}
+.role-rail .who .tap-point svg{width:23px;height:23px}
+.studio .journey button{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;position:relative;padding:6px 0 7px;gap:3px;background:#fffdfa;border-color:#fffdfa;color:#482537;overflow:visible}
+.studio .journey button:is(:hover,[aria-pressed=true]){background:var(--paper);color:var(--role)}
+.studio .journey .portrait{width:30px;box-shadow:0 0 0 2px #fff}
+.journey [aria-pressed=true] .who .role-caption{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.studio .role-rail .handover{background:#ffe4a3;color:#462537;box-shadow:inset 0 0 0 2px #b46d19;border-color:#ffecac}
+.journey button .ways{display:flex;align-items:start;position:relative;--size:37px}
+.way{position:relative;min-width:0;flex:1;display:grid;justify-items:center;gap:4px;color:#5e5260}
+.way-icon{position:relative;z-index:1;display:grid;place-items:center;border-radius:12px;width:var(--size);height:var(--size);border:1px solid #cfc5c6;background:white}
+.way-icon>.scene{width:90%;height:90%}
+.way-title{font-size:.82rem;font-weight:740;line-height:1.25}
+.way.done,.way.done .way-icon{color:#115c50;border-color:#22806c}
+.way.done .way-icon>svg+svg{position:absolute;bottom:-3px;right:-6px;background:#13715c;color:white;border:1px solid white;stroke-width:3px;border-radius:50%;padding:1px;width:18px;height:18px}
+.way.now .way-icon{outline:2px solid var(--role);border:2px solid white;background:var(--paper)}
+.way.now .way-title{background:var(--role);color:white;padding:0 5px;border-radius:8px}
+.way.skip .way-icon{filter:grayscale(1)}
+.way.skip .way-title{text-decoration:line-through}
+.way.void{color:#9e214a}
+/* Continuous connectors stop after the payment. Reports are not transfers. */
+.ways:has(.way+.way) .way:before{content:'';position:absolute;left:-1px;right:-1px;height:3px;background:#c0b7bf;top:calc(var(--size)/2 - 2px)}
+.ways:has(.way+.way) .way.done:before{background:#177563}
+[data-id=client] .ways .way:first-child:before{left:50%}
+[data-id=cashier] .ways .way:last-child:before{right:50%}
+.journey :is([data-id=client],[data-id=seller]) .ways:after{content:'➜';position:absolute;top:calc(var(--size)/2 - 12px);right:-17px;width:24px;line-height:24px;border-radius:50%;color:white;background:var(--brand-blue);font-size:17px;z-index:3}
+.journey :is([data-id=client],[data-id=seller]):has(.way:last-child.done) .ways:after{background:#146451}
+.journey.on-return [data-id=seller] .ways:after{transform:rotate(180deg)}
+.studio .bench>.sale-route{order:2;grid-row:auto;border-top:1px solid #e9e2db;border-bottom:0}
+.studio .studio-grid.is-guided{grid-template-columns:minmax(0,1fr);gap:9px}
+.studio-grid.is-guided .walkthrough{display:block;position:static;min-width:0;padding:0;border:none}
+.walkthrough-summary{display:none}
+.walkthrough .progress-line{margin:0;display:flex}
+.walkthrough .progress-line progress{width:100%;height:4px}
+.guide-extras{display:flex;gap:8px 20px;align-items:start;justify-content:center;flex-wrap:wrap}
+.guide-extras details{margin:0}
+.guide-extras details[open]{flex-basis:100%}
+.guide-extras .step-list{display:grid}
+.guide-extras .step-list li>span:last-child{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.catalog-symbol{display:inline-grid;place-items:center;inline-size:34px;block-size:34px;flex:none;border-radius:11px;background:#ffedce}
+.catalog-symbol>.scene{width:90%;height:90%}
+.persona-card .catalog-symbol{inline-size:clamp(64px,8vw,90px);block-size:auto;aspect-ratio:1}
+.next-role .catalog-symbol{inline-size:36px;block-size:36px}
+@media(max-width:970px){
+ .role-rail .catalog-symbol{inline-size:25px;block-size:25px}
+}
+.studio .walkthrough .step-card{margin:0;background:white}
+.studio .walkthrough .step-card.review{background:#e1f4e9}
+.with-journey .is-guided .screen-line:has(+ .demo-surface .catalog){display:none}
+.with-journey .is-guided .screen-line:has(.explore-modules){padding:4px 7px}
+.with-journey .is-guided .screen-line:has(.explore-modules):not(:has([data-seller])) .screen-top{display:none}
+.with-journey .is-guided .bench-piece{grid-template-columns:minmax(115px,.8fr) minmax(0,1fr)}
+.scan-demo>span{overflow-wrap:anywhere}
+@media(min-width:700px){
+ .studio .walkthrough .step-card{display:grid;grid-template-columns:max-content minmax(0,1fr) minmax(140px,.49fr);align-items:center;padding:9px 14px;gap:0 16px}
+ .studio .step-card .step-tools{grid-area:1/1/3/2;display:grid;gap:4px;justify-items:center;margin:0}
+ .studio .step-card h3{grid-area:1/2;margin:0;align-self:end;font-size:1.78rem}
+ .studio .step-card p{grid-area:2/2;align-self:start;margin:3px 0 0;line-height:1.29}
+ .studio .step-card .step-actions{grid-area:1/3/3/4;margin:0}
+ .studio .step-tools .step-kicker{max-width:175px;text-align:center}
+}
+@media (orientation:landscape) and (min-width:950px){
+ .with-journey .is-guided .catalog .product-grid:not(.three-jewels):has(.jewel-choice:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .with-journey .is-guided .catalog .jewel-choice:not(:only-child){display:block;align-content:start}
+ .with-journey .is-guided .catalog .jewel-choice:not(:only-child) .jewel-visual{aspect-ratio:1.28}
+ .with-journey .is-guided .catalog .jewel-info{gap:2px}
+}
+@media(max-width:1170px){
+ .with-journey .studio-brand .brand>span:nth-child(2){display:none}
+ .studio .journey [data-id=admin] .role-caption span:first-child{display:none}
+ .studio .journey [data-id=admin] .role-caption span+span{display:inline}
+ .studio .studio-header .journey{grid-template-columns:repeat(3,minmax(0,1.5fr)) repeat(2,minmax(0,1fr))}
+}
+@media(max-width:970px){
+ .with-journey .studio-header:has(.role-rail) .studio-brand{display:none}
+ .with-journey .studio-header .location-stamp{grid-area:1/1/2/3;justify-self:start}
+ .journey .who{gap:4px}
+ .studio .journey button .ways{--size:30px}
+ .studio .journey .who .portrait{width:25px}
+ .journey .way-title{font-size:.75rem}
+ .role-rail .who .tap-point{width:24px;height:24px}
+ .role-rail .who .tap-point svg{width:18px;height:18px}
+}
+@media(max-width:820px){
+ .studio .role-rail .who{flex-wrap:wrap;gap:4px;padding-inline:2px}
+ .location-stamp{font-size:.85rem}
+ .location-stamp span{font-size:.85rem;padding:6px}
+ .studio .journey .who .tap-point{position:absolute;top:-15px;right:-2px;z-index:2}
+ .large-type .journey .way-title{font-size:.69rem}
+ .studio .journey button{font-size:.83rem}
+}
+@media(max-width:699px){
+ .with-journey .studio-header:has(.role-rail){grid-template-columns:minmax(0,1fr) auto}
+ .with-journey .studio-header:has(.role-rail)>.actions{grid-column:2}
+ .with-journey .studio-header:has(.role-rail) .studio-brand{display:flex}
+ .with-journey .studio-header .location-stamp{grid-area:2/1/3/-1;justify-self:center}
+ .studio .studio-header .journey{grid-area:3/1/4/-1;gap:4px}
+ .studio .journey .who{flex-direction:column;gap:3px}
+ .journey .way-title{display:none}
+ .studio .journey button{padding-block:6px}
+ .studio .journey :is([data-id=client],[data-id=seller]) .ways:after{width:16px;line-height:16px;right:-11px;top:calc(var(--size)/2 - 8px);font-size:12px}
+}
+@media(max-width:490px){
+ .with-journey .studio-header:has(.role-rail) .studio-brand{display:none}
+ .with-journey .studio-header:has(.role-rail)>.actions{grid-column:1/-1}
+ .studio .studio-header .journey{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .studio .journey button{font-size:.74rem}
+ .journey .way:not(.now):first-child:has(+.way:not(.later)),.journey .way:first-child:not(.done)+.way.later{display:none}
+ .role-rail .who{flex-direction:column}
+}
+
+@media (orientation:landscape) and (min-width:950px) and (max-height:760px){
+ .with-journey .is-guided .catalog .jewel-choice:not(:only-child) .jewel-visual{
+   aspect-ratio:auto;height:clamp(105px,20vh,158px)
+ }
+ .with-journey .is-guided .catalog .jewel-visual img{object-fit:cover;object-position:center}
+ .with-journey .studio-work .bench .bench-action{padding-block:7px;gap:5px}
+ .with-journey .is-guided .catalog>section{padding-block:8px}
+ .with-journey .catalog .choice-rail{margin-block:0 8px}
+}
+@media(min-width:700px){
+ .studio .walkthrough .step-card{grid-template-columns:max-content minmax(0,1fr) minmax(0,.49fr)}
+ .studio .walkthrough .step-card .step-actions>.btn{min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:340px){
+ .studio .journey button{font-size:.69rem}
+ .location-stamp{gap:6px}
+ .location-stamp span{font-size:.76rem}
+}
+
+@media (orientation:landscape) and (min-width:950px) and (max-height:690px){
+ .with-journey .is-guided .choice-head:has(.catalog-title){margin:0}
+ .with-journey .is-guided .catalog-title{
+   position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+   overflow:hidden;clip-path:inset(50%);white-space:nowrap
+ }
+ .with-journey .is-guided .catalog .jewel-info{padding-block:5px}
+ .with-journey .is-guided .catalog .jewel-info strong{font-size:1.45rem}
+ .with-journey .is-guided .catalog .jewel-choice:not(:only-child) .jewel-visual{height:110px}
+ .with-journey .studio-header:has(.role-rail){padding-bottom:8px}
+ .with-journey .studio-work .bench .bench-action{padding-block:5px}
+}
