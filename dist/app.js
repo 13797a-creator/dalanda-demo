@@ -471,9 +471,13 @@ function taskFlow(groups,first) {
   const keys=Object.keys(groups);
   const current=keys.find(k=>groups[k].some(p=>p.id===target)) || (keys.includes(stage)?stage:first);
   const list=groups[current], p=list.find(p=>p.id===target)||list[0];
-  const menu=stageBar(groups,current,'taskStage');
+  const picker=list.length>1?select('item',list.map(x=>[x.id,x.name+' · '+x.id+(x.due?(x.due<=clock(s)?' · en retard':' · '+time(x.due)):'')]),p.id,'class="pick-list" aria-label="Choisir le bijou" data-pick'):'';
+  const stages=keys.map(key=>[key,phases[key][0]+' · '+groups[key].length]);
+  const stagePicker=select('task-stage',stages,current,'aria-label="Étape des bijoux à afficher" data-task-stage');
+  const menu=`<div class="task-switcher">${stageBar(groups,current,'taskStage')}
+    <div class="task-selects">${stagePicker}${picker}</div></div>`;
   if(!p) return menu+empty('Aucun bijou · '+phases[current][0],current==='scan'?'Le vendeur envoie le bijou depuis le comptoir.':'',phases[current][1]);
-  return menu+`<div class="focus-stack">${list.length>1?`${select('item',list.map(x=>[x.id,x.name+' · '+x.id+(x.due?(x.due<=clock(s)?' · en retard':' · '+time(x.due)):'')]),p.id,'class="pick-list" aria-label="Choisir le bijou" data-pick')}<div class="piece-picker" role="group" aria-label="Choisir le bijou">
+  return menu+`<div class="focus-stack">${list.length>1?`<div class="piece-picker" role="group" aria-label="Choisir le bijou">
     ${list.map(x=>`<button type="button" data-cmd="taskPiece" data-id="${esc(x.id)}" aria-pressed="${p===x}">${thumb(x)}
       <span><strong>${esc(x.name)}</strong><small>${esc(x.id)}${x.due?' · '+(x.due<=clock(s)?'En retard':'avant '+time(x.due)):''}</small></span></button>`).join('')}</div>`:''}
     ${taskCard(p,current)}</div>`;
@@ -649,15 +653,18 @@ function reports() {
 function online() {
   const pieces=orderable(s), active=s.orders.filter(orderOpen), history=s.orders.filter(o=>!orderOpen(o));
   const counts=['À confirmer','Réservée','Prête'].map(status=>active.filter(o=>o.status===status).length);
-  return `<section class="orders-hero">${illustration('parcel','order-hero-art')}<div><h1>Commandes</h1><p>De la demande au retrait en boutique.</p>
+  const guidedId=currentScenario()===scenarios.web?currentStep()?.data?.id:null;
+  const priority=guidedId&&active.find(o=>o.id===guidedId);
+  const otherOrders=priority?active.filter(o=>o!==priority):active;
+  return (priority?orderCard(priority,'priority-order'):'')+`<section class="orders-hero">${illustration('parcel','order-hero-art')}<div><h1>Commandes</h1><p>De la demande au retrait en boutique.</p>
     ${btn('Simuler une commande','orderForm',{ico:'plus',style:'signature',attrs:pieces.length?'':'disabled'})}</div>
     <ul class="order-counts">${['À réserver','À préparer','Prêtes au retrait'].map((label,i)=>`<li><strong>${counts[i]}</strong><span>${label}</span></li>`).join('')}</ul></section>`+
-    panel('Commandes en cours',active.length?`<div class="checkout-routes">${active.map(orderCard).join('')}</div>`:empty('Aucune commande en cours','','bag'),
+    panel(priority?'Autres commandes en cours':'Commandes en cours',otherOrders.length?`<div class="checkout-routes">${otherOrders.map(o=>orderCard(o)).join('')}</div>`:empty('Aucune commande en cours','','bag'),
       '',!visit&&!active.length&&studio!=='guided'?btn('Voir une commande exemple','startDemo',{id:'web',ico:'play',style:'quiet'}):'')+
-    fold('Commandes terminées',history.length?`<div class="checkout-routes">${history.map(orderCard).join('')}</div>`:empty('Aucune commande terminée'),{ico:'receipt',count:history.length,open:studio==='guided'&&history.some(o=>o.id===currentStep()?.data?.id)})+
+    fold('Commandes terminées',history.length?`<div class="checkout-routes">${history.map(o=>orderCard(o)).join('')}</div>`:empty('Aucune commande terminée'),{ico:'receipt',count:history.length,open:studio==='guided'&&history.some(o=>o.id===currentStep()?.data?.id)})+
     fold('Vitrine en ligne',`<div class="product-grid order-catalog">${pieces.map(p=>`<article class="product-card">${thumb(p)}<div class="product-content"><h2>${esc(p.name)}</h2><strong>${money(p.price)}</strong></div></article>`).join('')||empty('Aucun bijou disponible')}</div>`,{ico:'gem',count:pieces.length});
 }
-function orderCard(o) {
+function orderCard(o, extraClass = '') {
   const p=find(s,o.item);
   const next={'À confirmer':['sent','Réserver le bijou'],'Réservée':['scan','Marquer prête'],'Prête':['pay','Confirmer le retrait']}[o.status];
   const cancelled=o.status==='Annulée', lastStatus=cancelled?o.previousStatus:o.status;
@@ -669,7 +676,7 @@ function orderCard(o) {
     {key:'scan',label:'Prête',icon:'box',location:'Point de retrait',done:ready,at:o.readyAt,skipped:cancelled&&!ready},
     {key:cancelled?'cancel':'pay',label:cancelled?'Annulée':'Retirée',icon:cancelled?'close':'check',location:'Boutique',done:cancelled||o.status==='Retirée',at:o.cancelledAt||o.collectedAt},
   ];
-  return `<article class="checkout-route-card order-card"><div class="checkout-route-head"><div class="order-customer">${p?thumb(p):''}<div><h3>${esc(p?.name||o.item)}</h3><p>${esc(o.id)} · ${esc(o.customer)}</p></div></div>
+  return `<article class="checkout-route-card order-card ${extraClass}"><div class="checkout-route-head"><div class="order-customer">${p?thumb(p):''}<div><h3>${esc(p?.name||o.item)}</h3><p>${esc(o.id)} · ${esc(o.customer)}</p></div></div>
     ${badge({'Annulée':'Annulée','À confirmer':'À réserver','Réservée':'À préparer','Prête':'Prête au retrait','Retirée':'Retirée'}[o.status],cancelled?'rose':ready?'green':'blue')}</div>
     ${routeList(steps,next?.[0],'Parcours de la commande','order-route')}
     ${next?`<div class="actions checkout-route-actions">${btn(next[1],'orderStep',{id:o.id,ico:next[0]==='sent'?'shield':next[0]==='scan'?'box':'check',style:'primary'})}${btn('Annuler','orderCancelForm',{id:o.id,style:'quiet'})}</div>`:''}</article>`;
@@ -1067,9 +1074,22 @@ function visitBar(){
   </aside>`;
 }
 function studioHeader(flow=null) {
-  return `<header class="studio-header"><div class="studio-brand"><div class="brand">${brand()}</div><span class="studio-tag">${icon('play',16)} Mode démo</span></div>${locationStamp(flow)}<div class="actions">
-    ${shopSelect()}${studio!=='lobby'&&!s.catalog?chatButton()+accountMenu():''}${comfortButton()}${studio!=='lobby'?btn('Scénarios','guide',{ico:'grid',style:'studio-link'}):''}
-    ${btn(studio==='lobby'?'Quitter la démo':'Quitter','exitStudio',{ico:'close',style:'studio-link',attrs:'aria-label="Quitter la démo"'})}</div>${studio==='lobby'?'':roleRail(flow)}</header>`;
+  const hasAccount=studio!=='lobby'&&!s.catalog;
+  const tools=(hasAccount?chatButton():'')+comfortButton()+
+    (studio!=='lobby'?btn('Scénarios','guide',{ico:'grid',style:'studio-link'}):'')+
+    btn(studio==='lobby'?'Quitter la démo':'Quitter','exitStudio',{ico:'close',style:'studio-link',attrs:'aria-label="Quitter la démo"'});
+  return `<header class="studio-header">
+    <div class="studio-brand"><div class="brand">${brand()}</div><span class="studio-tag">${icon('play',16)} Mode démo</span></div>
+    ${locationStamp(flow)}
+    <div class="actions studio-controls">${shopSelect()}${hasAccount?accountMenu():''}
+      <div class="studio-actions-wide">${tools}</div>
+      <details class="studio-actions-compact">
+        <summary aria-label="Options de la démo">${icon('menu',18)}<span>Options</span></summary>
+        <div class="studio-options">${tools}</div>
+      </details>
+    </div>
+    ${studio==='lobby'?'':roleRail(flow)}
+  </header>`;
 }
 function studioLobby() {
   const saved=readState(studioKey).demo;
@@ -1576,6 +1596,9 @@ async function refreshChat(message){
 appEvents();
 function appEvents() {
   document.addEventListener('click',event=>{
+    for(const menu of root.querySelectorAll('.account-menu[open],.studio-actions-compact[open]')){
+      if(!menu.contains(event.target))menu.open=false;
+    }
     const choice=event.target.closest('[data-fill]');
     if (choice) {
       const form=choice.closest('form'), {fill,value,phone}=choice.dataset;
@@ -1588,7 +1611,11 @@ function appEvents() {
     if (!control) return;
     const {cmd,id}=control.dataset;
     try {
-      control.closest('.account-menu')?.removeAttribute('open');
+      const openMenu=control.closest('.account-menu,.studio-actions-compact');
+      if(openMenu){
+        openMenu.open=false;
+        openMenu.querySelector('summary')?.focus({preventScroll:true});
+      }
       if (modalActions[cmd]) {
         modalActions[cmd](id,find(s,id)); countHint(); return;
       }
@@ -1759,6 +1786,10 @@ function appEvents() {
     if(logFilter&&logFilter!=='query'){
       logView[logFilter]=event.target.value;logView.limit=12;render();root.querySelector('[data-log="'+logFilter+'"]').focus();return;
     }
+    if(event.target.hasAttribute('data-task-stage')){
+      returnedId='';stage=event.target.value;focusId='';render();
+      root.querySelector('[data-task-stage]')?.focus({preventScroll:true});return;
+    }
     if(event.target.hasAttribute('data-pick')){
       returnedId='';focusId=event.target.value;s.flowItem=focusId;save();render();root.querySelector('[data-pick]')?.focus();return;
     }
@@ -1796,12 +1827,19 @@ function appEvents() {
   dialog.addEventListener('close',()=>{
     if (!dialog.open) {
       dialog.replaceChildren();
-      if (dialogTrigger?.isConnected) dialogTrigger.focus();
+      if (dialogTrigger?.isConnected){
+        const trigger=dialogTrigger.getClientRects().length?dialogTrigger:dialogTrigger.closest('details')?.querySelector('summary');
+        trigger?.focus({preventScroll:true});
+      }
       else if (studio==='guided') focusStep();
       else if(!root.contains(document.activeElement)) document.querySelector('#main')?.focus({preventScroll:true});
     }
   });
   document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!dialog.open){
+      const menu=root.querySelector('.account-menu[open],.studio-actions-compact[open]');
+      if(menu){menu.open=false;menu.querySelector('summary')?.focus();return;}
+    }
     if (event.key==='Escape' && mobileMenu && !dialog.open) { mobileMenu=false; render(); root.querySelector('.hamburger')?.focus(); }
   });
   window.addEventListener('storage',event=>{
