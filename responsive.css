@@ -1,0 +1,139 @@
+
+/* Compact controls are only used where the desktop rows would push tasks down. */
+.studio-actions-wide{display:contents}
+.studio-actions-compact,.task-selects{display:none}
+.section-head:has(+.task-switcher){margin-bottom:10px}
+.task-switcher{min-width:0}
+.studio-options .btn{justify-content:flex-start}
+ .studio-actions-compact summary{
+   display:flex;align-items:center;justify-content:center;gap:4px;list-style:none;cursor:pointer;
+   min-width:48px;min-height:48px;padding:3px 6px;background:var(--brand-blue);
+   border:1px solid #8796b2;border-radius:11px;font-size:.8rem;font-weight:750;
+ }
+ .studio-actions-compact summary::-webkit-details-marker{display:none}
+ .studio-options{
+   position:absolute;right:0;top:calc(100% + 5px);display:grid;gap:5px;width:min(210px,85vw);
+   max-height:calc(100dvh - 96px);overflow:auto;padding:8px;border-radius:13px;
+   background:var(--brand-navy);box-shadow:0 9px 20px #0004;border:1px solid #7181a0;
+ }
+ .studio-options .btn{min-height:48px}
+
+dialog>.modal-head{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+:where(button,select,summary,input,a):focus-visible{scroll-margin-block:62px 64px}
+
+@media(max-width:700px){
+ .studio .studio-header:has(.role-rail){
+   display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px;padding:6px 8px 9px
+ }
+ .studio .studio-header:has(.role-rail) .studio-brand{display:flex;grid-area:1/1;justify-self:start}
+ .studio .studio-header:has(.role-rail) .studio-tag{display:none}
+ .studio .studio-header:has(.role-rail) .dalanda-logo{width:41px;height:40px}
+ .studio .studio-header:has(.role-rail)>.studio-controls{
+   grid-area:1/2;justify-content:flex-end;justify-self:end;gap:4px;width:auto;flex-wrap:nowrap
+ }
+ .studio .studio-header:has(.role-rail)>.role-rail{grid-area:2/1/3/-1}
+ .studio.with-journey .studio-header:has(.role-rail)>.role-rail{grid-area:3/1/4/-1}
+ .studio .studio-header .location-stamp{grid-area:2/1/3/-1;justify-self:start}
+ .studio-header .location-stamp img{width:32px;height:32px}
+ .studio-header .location-stamp small{font-size:.7rem}
+ .studio-header .location-stamp span{padding:5px 7px}
+ .studio-controls .shop-select{min-height:46px;max-width:44vw}
+ .studio-controls .shop-select select{font-size:.88rem;max-width:100%}
+ .studio-controls .shop-select>svg{display:none}
+ .studio-controls .account-menu summary{padding-inline:4px}
+ .studio-actions-wide{display:none}
+ .studio-actions-compact{display:block;position:relative;color:white;z-index:16}
+ .studio-lobby{padding-top:9px}
+ .studio .role-rail button{font-size:.78rem;gap:4px}
+ .studio .journey button{font-size:.75rem}
+ .studio .role-rail .role-caption{line-height:1.14;overflow-wrap:normal}
+ .studio .journey button .ways{--size:26px}
+ .studio .journey .who .tap-point{top:-11px;width:22px;height:22px}
+ .studio .journey .who .tap-point svg{width:17px;height:17px}
+ .studio-work{padding-top:6px}
+ .studio .walkthrough .step-card{padding:8px 10px}
+ .studio .walkthrough .step-card h3{margin:4px 0;font-size:1.64rem}
+ .studio .walkthrough .step-card p{line-height:1.3}
+ .studio .walkthrough .step-actions{margin-top:7px}
+ .studio .walkthrough .step-actions .next-role{min-height:48px}
+ .task-switcher>.stage-bar{display:none}
+ .task-selects{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+ .task-selects>select{flex:1 1 145px;min-width:0;max-width:100%;min-height:48px;margin:0;
+   padding-inline:8px 22px;color:var(--brand-blue);font-size:.92rem;font-weight:700}
+ .task-selects>.pick-list{display:block;width:auto}
+ .studio .screen-line:has(.mobile-modules){display:flex;align-items:center;gap:5px;padding:5px}
+ .studio .screen-line:has(.mobile-modules)>.screen-top{width:auto;min-width:0;flex:1;padding:0}
+ .studio .screen-line:has(.mobile-modules)>.mobile-modules{width:auto;max-width:52%;flex:1;min-width:110px;margin:0}
+ .studio .screen-line:has([data-seller]):has(.mobile-modules) .screen-top>div{justify-content:start;width:auto;max-width:100%}
+ .studio .screen-line:has([data-seller]):has(.mobile-modules) .screen-top h2{display:none}
+ .studio .screen-top [data-seller]{margin:0;max-width:100%}
+ .studio .screen-line .screen-top small{font-size:.73rem}
+ .studio .screen-line .screen-top .portrait{width:30px}
+ .studio .bench .bench-piece{padding:8px;gap:10px;grid-template-columns:minmax(70px,25%) minmax(0,1fr)}
+ .studio .bench .bench-piece .photo{min-height:76px;max-height:125px}
+ .studio .bench .bench-piece h3{font-size:1.65rem}
+ .studio .bench .bench-piece .btn.listen-btn{margin-top:4px;min-height:44px}
+ .studio .bench .bench-action{padding:9px;gap:7px}
+ .studio .bench .bench-primary{min-height:50px}
+ .studio .catalog .catalog-title{font-size:clamp(1.65rem,6vw,2.5rem)}
+ .studio .is-guided .catalog .choice-head:has(.catalog-title){margin:0}
+ .studio .is-guided .catalog-title{
+   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+ }
+ .studio .catalog .product-grid:has(.jewel-choice:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .studio .catalog .jewel-choice:not(:only-child){border-radius:12px}
+ .studio .catalog .jewel-visual{height:auto;aspect-ratio:1.12}
+ .studio .catalog .jewel-info{padding:6px;gap:2px}
+ .studio .catalog .jewel-info strong{font-size:clamp(1.25rem,4.6vw,1.55rem);overflow-wrap:anywhere}
+ .studio .catalog .jewel-toggle{width:31px;height:31px;right:5px;bottom:5px}
+ .studio .catalog .jewel-info>span{font-size:.78rem}
+ .studio .catalog-embedded>section{padding:8px}
+ .studio .catalog .choice-rail{margin-bottom:8px}
+ .studio .orders-hero{padding:11px;gap:6px;grid-template-columns:minmax(0,1fr)}
+ .studio .orders-hero .order-hero-art{display:none}
+ .studio .orders-hero h1,.studio .orders-hero .screen-title{font-size:1.85rem;margin:0 0 4px}
+ .studio .orders-hero p{margin:0 0 5px}
+ .studio .order-counts{margin-top:3px}
+ .studio .order-counts li{padding:5px}
+}
+@media(max-width:380px){
+ .studio-actions-compact summary>span{display:none}
+ .studio-header .role-caption{font-size:.72rem}
+ .studio .screen-top .portrait{display:none}
+}
+@media (orientation:landscape) and (max-height:450px) and (min-width:520px){
+ dialog{max-height:calc(100dvh - 14px);width:min(690px,calc(100vw - 18px))}
+ dialog.wide{width:min(800px,calc(100vw - 18px));max-height:calc(100dvh - 14px)}
+ .modal-head{padding-block:4px}
+ .modal-form.with-preview{grid-template-columns:minmax(0,1fr) minmax(120px,30%);grid-template-areas:"fields preview";align-items:start;gap:9px}
+ .modal-form.with-preview .product-preview{display:block}
+ .modal-form.with-preview .product-preview .photo{width:100%;height:72px;min-height:0}
+ .modal-form .form-body{gap:6px}
+ .modal-form .countdown{padding:4px 0;min-height:0}
+ .payment-options label>span{min-height:49px;flex-direction:row;gap:5px}
+ .payment-options .scene{width:29px;height:29px}
+ .modal-form .modal-actions .btn{min-height:45px}
+}
+
+@media(min-width:701px) and (max-width:900px){
+ .studio-header:has(.role-rail) .studio-actions-wide{display:none}
+ .studio-header:has(.role-rail) .studio-actions-compact{display:block;position:relative;color:white;z-index:16}
+ .studio-header:has(.role-rail) .studio-controls{flex-wrap:nowrap}
+}
+@media (orientation:landscape) and (max-height:450px) and (min-width:520px) and (max-width:700px){
+ .studio.with-journey .studio-header:has(.role-rail){grid-template-columns:max-content minmax(0,1fr) max-content}
+ .studio.with-journey .studio-header:has(.role-rail)>.studio-controls{grid-area:1/3}
+ .studio.with-journey .studio-header .location-stamp{grid-area:1/2;gap:5px}
+ .studio.with-journey .studio-header:has(.role-rail)>.role-rail{grid-area:2/1/3/-1}
+ .studio .walkthrough .step-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.55fr);column-gap:12px}
+ .studio .walkthrough :is(.step-tools,.step-card p){grid-column:1/-1}
+ .studio .walkthrough .step-actions{grid-area:2/2;margin-top:0}
+ .studio .walkthrough .step-card h3{grid-area:2/1}
+}
+
+.priority-order{margin-bottom:12px}
+@media(max-width:700px){
+ .priority-order{display:flex;flex-direction:column}
+ .priority-order>.checkout-route-actions{order:0}
+ .priority-order>.order-route{order:1}
+}
